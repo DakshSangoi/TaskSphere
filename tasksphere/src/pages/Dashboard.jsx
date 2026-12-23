@@ -5,8 +5,7 @@ import {
   CheckCircle2,
   Clock,
   AlertCircle,
-  Plus,
-  CalendarDays
+  Plus
 } from "lucide-react";
 
 
@@ -84,7 +83,7 @@ function Dashboard() {
     <div className="dashboard">
 
       {/* Sidebar */}
-      <aside className="sidebar">
+      {/* <aside className="sidebar">
 
         <h2 className="logo">TaskSphere.</h2>
 
@@ -120,7 +119,7 @@ function Dashboard() {
           </div>
         </div>
 
-      </aside>
+      </aside> */}
 
       {/* Main Content */}
       <main className="main-content">

@@ -120,12 +120,36 @@
 // }
 
 // export default App
+
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+
+import Sidebar from "./components/Sidebar";
 import Dashboard from "./pages/Dashboard";
+import Projects from "./pages/Projects";
+import Tasks from "./pages/Tasks";
+import Calendar from "./pages/Calendar";
+
 import "./App.css";
-function App()
-{
-  return(
-    < Dashboard/>
+
+function App() {
+  return (
+    <BrowserRouter>
+      <div className="dashboard">
+
+        <Sidebar />
+
+        <div className="main-content">
+          <Routes>
+            <Route path="/" element={<Dashboard />} />
+            <Route path="/projects" element={<Projects />} />
+            <Route path="/tasks" element={<Tasks />} />
+            <Route path="/calendar" element={<Calendar />} />
+          </Routes>
+        </div>
+
+      </div>
+    </BrowserRouter>
   );
 }
+
 export default App;
