@@ -1,28 +1,53 @@
 
-import { createContext, useContext, useEffect, useState } from "react";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useState
+} from "react";
 
 // Create Context
 const DataContext = createContext();
 
+// Helper function to load data from LocalStorage
+function loadData(key) {
+  try {
+    const savedData = localStorage.getItem(key);
+
+    return savedData ? JSON.parse(savedData) : [];
+  } catch (error) {
+    console.error(`Error loading ${key}:`, error);
+    return [];
+  }
+}
+
 // Data Provider
 export function DataProvider({ children }) {
-  // const [projects, setProjects] = useState([]);
 
-  const [tasks, setTasks] = useState([]);
-  // load data from local storage
-  const [projects , setProjects]=useState(()=>{
-    const savedprojects = localStorage.getItem("projects");
-    return savedprojects ? JSON.parse(savedprojects) :[];
-  });
+  // Load Projects from LocalStorage
+  const [projects, setProjects] = useState(() =>
+    loadData("projects")
+  );
 
-  // to save tasks whenev needed
-  useEffect(()=>{
-    localStorage.setItem("tasks",JSON.stringify(tasks))  //JSON.stringify() – converts JavaScript data into a string
+  // Load Tasks from LocalStorage
+  const [tasks, setTasks] = useState(() =>
+    loadData("tasks")
+  );
+
+  // Save Projects whenever they change
+  useEffect(() => {
+    localStorage.setItem(
+      "projects",
+      JSON.stringify(projects)
+    );
   }, [projects]);
 
-  //Save tasks whenever they change
+  // Save Tasks whenever they change
   useEffect(() => {
-    localStorage.setItem("tasks", JSON.stringify(tasks));
+    localStorage.setItem(
+      "tasks",
+      JSON.stringify(tasks)
+    );
   }, [tasks]);
 
   return (
@@ -31,7 +56,7 @@ export function DataProvider({ children }) {
         projects,
         setProjects,
         tasks,
-        setTasks,
+        setTasks
       }}
     >
       {children}
