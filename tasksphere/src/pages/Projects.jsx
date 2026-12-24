@@ -5,7 +5,7 @@ import { useData } from "../context/useData";
 
 function Projects() {
 
-  // Get shared project data
+  // Get shared project data from DataContext
   const { projects, setProjects } = useData();
 
   // Form states
@@ -47,11 +47,11 @@ function Projects() {
 
       // Add new project
       const newProject = {
-  id: crypto.randomUUID(),
-  name: projectName.trim(),
-  description: projectDescription,
-  status: projectStatus,
-};
+        id: crypto.randomUUID(),
+        name: projectName.trim(),
+        description: projectDescription,
+        status: projectStatus,
+      };
 
       setProjects((prevProjects) => [
         ...prevProjects,
@@ -91,6 +91,8 @@ function Projects() {
       if (editId === id) {
         handleCancel();
       }
+
+      alert("Project deleted successfully!");
     }
   };
 
@@ -116,7 +118,6 @@ function Projects() {
           <p>Manage all projects in one place</p>
         </div>
       </header>
-
 
       {/* Project Form */}
 
@@ -145,7 +146,6 @@ function Projects() {
 
             </div>
 
-
             {/* Project Description */}
 
             <div className="form-group">
@@ -162,7 +162,6 @@ function Projects() {
               />
 
             </div>
-
 
             {/* Project Status */}
 
@@ -181,7 +180,6 @@ function Projects() {
 
             </div>
 
-
             {/* Submit Button */}
 
             <button type="submit" className="primary-button">
@@ -199,7 +197,6 @@ function Projects() {
               )}
 
             </button>
-
 
             {/* Cancel Button */}
 
@@ -222,7 +219,6 @@ function Projects() {
 
       </section>
 
-
       {/* All Projects */}
 
       <section className="content-section">
@@ -232,7 +228,6 @@ function Projects() {
           <h2>All Projects ({projects.length})</h2>
 
         </div>
-
 
         <div className="projects-grid">
 
@@ -266,11 +261,9 @@ function Projects() {
 
                 </div>
 
-
                 <h3>{project.name}</h3>
 
                 <p>{project.description}</p>
-
 
                 {/* Project Actions */}
 
@@ -285,7 +278,6 @@ function Projects() {
                     <Pencil size={16} />
                     Edit
                   </button>
-
 
                   <button
                     type="button"
