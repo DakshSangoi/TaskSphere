@@ -1,16 +1,16 @@
 function calendar ()
 {
     return(
-        <main ClassName="main-content">
-            <header ClassName="topbar">
+        <main className="main-content">
+            <header className="topbar">
                 <div>
                     <h1>Calendar</h1>
                     <p>Keep track of your projects deadlines</p>
                 </div>
             </header>
 
-            <section ClassName="content-section">
-                <div ClassName="project-card">
+            <section className="content-section">
+                <div className="project-card">
                         <h3>My Calendar</h3>
                         <p>
                            Your Upcoming Deadlines     

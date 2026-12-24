@@ -1,4 +1,6 @@
-import {Navlink} from "react-router-dom";
+
+import { NavLink } from "react-router-dom";
+
 import {
   LayoutDashboard,
   FolderKanban,
@@ -6,40 +8,59 @@ import {
   CalendarDays
 } from "lucide-react";
 
-function sidebar ()
-{
-    return(
-            <aside className="container">
-                <h2 className="logo">TaskSphere</h2>
-                <p className="menu-heading">MENU</p>
-                <nav className="navigation">
-                    <Navlink to="/" end ClassName = "nav-links">
-                            <LayoutDashboard size={19}/>Dashboard
-                    </Navlink>
+function Sidebar() {
+  return (
+    <aside className="sidebar">
 
-                    <Navlink to ="/projects" end Classname ="nav-links">
-                    < FolderKanban size={19}></ FolderKanban>
-                    Projects
-                    </Navlink>
-                    
-                    <Navlink to="/tasks" end ClassName="nav-links">
-                        <CheckCircle2 size={19}></CheckCircle2>
-                        Tasks
-                    </Navlink>
-                    
-                    <Navlink to ="calendra" end ClassName ="nav-links">
-                        <CalendarDays size={19}></CalendarDays>
-                          Calendar
-                    </Navlink>
-                </nav>
-                <div ClassName="profile-avatar">DS
-                <div>
-                    <strong>My Workspace </strong>
-                    <p>Personal Account</p>
+      <h2 className="logo">TaskSphere</h2>
 
-                </div>
-            </div>
-            </aside>
-    );
+      <p className="menu-heading">MENU</p>
+
+      <nav className="navigation">
+
+        <NavLink to="/" end className={({ isActive }) =>
+          isActive ? "nav-link active" : "nav-link"
+        }>
+          <LayoutDashboard size={19} />
+          Dashboard
+        </NavLink>
+
+        <NavLink to="/projects" className={({ isActive }) =>
+          isActive ? "nav-link active" : "nav-link"
+        }>
+          <FolderKanban size={19} />
+          Projects
+        </NavLink>
+
+        <NavLink to="/tasks" className={({ isActive }) =>
+          isActive ? "nav-link active" : "nav-link"
+        }>
+          <CheckCircle2 size={19} />
+          Tasks
+        </NavLink>
+
+        <NavLink to="/calendar" className={({ isActive }) =>
+          isActive ? "nav-link active" : "nav-link"
+        }>
+          <CalendarDays size={19} />
+          Calendar
+        </NavLink>
+
+      </nav>
+
+      <div className="sidebar-bottom">
+
+        <div className="profile-avatar">DS</div>
+
+        <div>
+          <strong>My Workspace</strong>
+          <p>Personal Account</p>
+        </div>
+
+      </div>
+
+    </aside>
+  );
 }
-export default sidebar;
+
+export default Sidebar;

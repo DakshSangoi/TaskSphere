@@ -134,11 +134,11 @@ import "./App.css";
 function App() {
   return (
     <BrowserRouter>
-      <div className="dashboard">
+      <div ClassName="dashboard">
 
         <Sidebar />
 
-        <div className="main-content">
+        <div ClassName="main-content">
           <Routes>
             <Route path="/" element={<Dashboard />} />
             <Route path="/projects" element={<Projects />} />
