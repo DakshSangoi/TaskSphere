@@ -43,6 +43,8 @@ function Tasks() {
     ]);
 
     setTaskName("");
+
+    alert("Task added successfully!");
   }
 
 
@@ -77,10 +79,7 @@ function Tasks() {
     setTasks((prevTasks) =>
       prevTasks.map((task) =>
         task.id === taskId
-          ? {
-              ...task,
-              completed: true
-            }
+          ? { ...task, completed: true }
           : task
       )
     );
@@ -110,6 +109,8 @@ function Tasks() {
     setTaskName("");
     setEditId(null);
 
+    alert("Task updated successfully!");
+
   }
 
 
@@ -131,6 +132,8 @@ function Tasks() {
         setTaskName("");
         setEditId(null);
       }
+
+      alert("Task deleted successfully!");
 
     }
 
@@ -193,6 +196,7 @@ function Tasks() {
           {/* Add or Update Button */}
 
           <button
+            type="button"
             className="primary-button"
             onClick={editId !== null ? updateTask : addTask}
           >
@@ -217,6 +221,7 @@ function Tasks() {
           {editId !== null && (
 
             <button
+              type="button"
               className="secondary-button"
               onClick={cancelEdit}
             >
@@ -281,6 +286,7 @@ function Tasks() {
                 {!task.completed && (
 
                   <button
+                    type="button"
                     className="complete-button"
                     onClick={() => completeTask(task.id)}
                   >
@@ -304,6 +310,7 @@ function Tasks() {
                 {/* Edit Button */}
 
                 <button
+                  type="button"
                   className="edit-button"
                   onClick={() => editTask(task)}
                 >
@@ -315,6 +322,7 @@ function Tasks() {
                 {/* Delete Button */}
 
                 <button
+                  type="button"
                   className="delete-button"
                   onClick={() => deleteTask(task.id)}
                 >
