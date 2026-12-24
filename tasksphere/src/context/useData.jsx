@@ -1,5 +1,5 @@
 
-import { createContext, useContext, useState } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 
 // Create Context
 const DataContext = createContext();
@@ -15,7 +15,10 @@ export function DataProvider({ children }) {
     return savedprojects ? JSON.parse(savedprojects) :[];
   });
 
-  
+  // to save tasks whenev needed
+  useEffect(()=>{
+    localStorage.setItem("tasks",JSON.stringify(tasks))  //JSON.stringify() – converts JavaScript data into a string
+  });
   return (
     <DataContext.Provider
       value={{
