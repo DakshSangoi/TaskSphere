@@ -571,3 +571,272 @@
   min-width: 0;
   padding: 30px;
 }
+
+.task-list input[type="text"] {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #e5e5ee;
+  border-radius: 8px;
+  outline: none;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.task-list input[type="text"]:focus {
+  border-color: #6558d3;
+}
+
+.task-list .primary-button {
+  margin-bottom: 12px;
+}
+
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px;
+  border-bottom: 1px solid #eee;
+}
+
+.task-item span {
+  flex: 1;
+}
+
+.edit-button,
+.delete-button,
+.secondary-button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.edit-button {
+  background: #5145e5;
+  color: white;
+}
+
+.delete-button {
+  background: #dc3545;
+  color: white;
+}
+
+.secondary-button {
+  background: #e5e7eb;
+  color: #333;
+}
+
+.task-done {
+  text-decoration: line-through;
+  color: gray;
+}
+
+@media (max-width: 600px) {
+  .task-item {
+    flex-wrap: wrap;
+  }
+}
+
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px;
+  border-bottom: 1px solid #eee;
+}
+
+.task-item span {
+  flex: 1;
+}
+
+.edit-button,
+.delete-button,
+.secondary-button
+ {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.edit-button {
+  background: #5145e5;
+  color: white;
+}
+
+.delete-button {
+  background: #dc3545;
+  color: white;
+}
+
+.secondary-button {
+  background: #e5e7eb;
+  color: #333;
+}
+
+.task-done {
+  text-decoration: line-through;
+  color: gray;
+}
+
+@media (max-width: 600px) {
+  .task-item {
+    flex-wrap: wrap;
+  }
+}
+.complete-button {
+  background-color: #28a745; /* Green background */
+  color: #ffffff;            /* White text */
+  border: none;
+  border-radius: 6px;
+  padding: 8px 14px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.complete-button:hover {
+  background-color: #218838; /* Darker green on hover */
+}
+
+.complete-button:active {
+  transform: scale(0.97);    /* Slight press effect */
+}
+
+/* PROJECTS PAGE */
+
+.project-form-card,
+.project-list-card {
+  width: 100%;
+  margin-bottom: 20px;
+  background: #ffffff;
+  padding: 22px;
+  border: 1px solid #ededf2;
+  border-radius: 12px;
+}
+
+.project-form-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.project-form-card .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.project-form-card label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.project-form-card input,
+.project-form-card textarea,
+.project-form-card select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #e5e5ee;
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: Arial, sans-serif;
+  outline: none;
+  background: white;
+}
+
+.project-form-card textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.project-form-card input:focus,
+.project-form-card textarea:focus,
+.project-form-card select:focus {
+  border-color: #6558d3;
+}
+
+.project-form-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.project-form-actions button {
+  margin: 0;
+}
+
+.projects-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.project-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 18px;
+  border: 1px solid #ededf2;
+  border-radius: 10px;
+}
+
+.project-info h3 {
+  margin-bottom: 8px;
+}
+
+.project-info p {
+  color: #88899a;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.project-status {
+  display: inline-block;
+  background: #efedff;
+  color: #6558d3;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+.project-status.completed {
+  background: #e5f8ee;
+  color: #20a568;
+}
+
+.project-status.pending {
+  background: #fff2df;
+  color: #c5821f;
+}
+
+.project-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.project-actions button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+@media (max-width: 650px) {
+  .project-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .project-actions {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+}
