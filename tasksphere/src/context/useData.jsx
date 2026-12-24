@@ -18,7 +18,13 @@ export function DataProvider({ children }) {
   // to save tasks whenev needed
   useEffect(()=>{
     localStorage.setItem("tasks",JSON.stringify(tasks))  //JSON.stringify() – converts JavaScript data into a string
-  });
+  }, [projects]);
+
+  //Save tasks whenever they change
+  useEffect(() => {
+    localStorage.setItem("tasks", JSON.stringify(tasks));
+  }, [tasks]);
+
   return (
     <DataContext.Provider
       value={{
