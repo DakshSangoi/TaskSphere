@@ -1,25 +1,13 @@
-import { useState } from "react";
+
+import { useState, useEffect } from "react";
 import { DataContext } from "./DataContext";
 
 export function DataProvider({ children }) {
 
   // Shared Projects
-  const [projects, setProjects] = useState([
-    {
-      id: 1,
-      name: "TaskSphere",
-      description: "A project management application",
-      status: "In Progress",
-    },
-    {
-      id: 2,
-      name: "Portfolio Website",
-      description: "My personal developer portfolio",
-      status: "Completed",
-    },
-  ]);
+  const [projects, setProjects] = useState([]);
 
-  // Shared Tasks
+  // Shared Tasks (keeping existing functionality)
   const [tasks, setTasks] = useState([
     {
       id: 1,
@@ -32,6 +20,32 @@ export function DataProvider({ children }) {
       completed: false,
     },
   ]);
+
+  // Fetch Projects from MySQL through Backend API
+  useEffect(() => {
+
+    const fetchProjects = async () => {
+      try {
+        const response = await fetch(
+          "http://localhost:5000/api/projects"
+        );
+
+        if (!response.ok) {
+          throw new Error("Failed to fetch projects");
+        }
+
+        const data = await response.json();
+
+        setProjects(data);
+
+      } catch (error) {
+        console.error("Error fetching projects:", error);
+      }
+    };
+
+    fetchProjects();
+
+  }, []);
 
   return (
     <DataContext.Provider
